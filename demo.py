@@ -28,7 +28,7 @@ from datetime import datetime, timedelta
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 
-KOK = Path(__file__).resolve().parent
+KOK = (Path(sys.executable) if getattr(sys, "frozen", False) else Path(__file__)).resolve().parent
 DEMO_VERI = KOK / "veri-demo"
 DEMO_INDIRILEN = KOK / "indirilen-demo"
 DEMO_PORT = 8766

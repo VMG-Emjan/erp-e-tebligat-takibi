@@ -24,7 +24,10 @@ from depo import Depo
 from gib import GibHata, GibOturum, OturumKapandi
 from kasa import Kasa
 
-KOK = Path(__file__).resolve().parent
+# Tek exe (PyInstaller) olarak çalışırken veri exe'nin yanında durur; static/ paketin içindedir.
+DONDURULMUS = getattr(sys, "frozen", False)
+KOK = Path(sys.executable).resolve().parent if DONDURULMUS else Path(__file__).resolve().parent
+PAKET = Path(getattr(sys, "_MEIPASS", KOK))
 VERI = KOK / "veri"
 INDIRILEN = KOK / "indirilen-tebligatlar"
 PORT = 8765
@@ -385,7 +388,7 @@ class Isleyici(BaseHTTPRequestHandler):
         q = parse_qs(u.query)
         try:
             if u.path == "/":
-                html = (KOK / "static" / "index.html").read_text("utf-8").replace("__PANEL__", PANEL_ANAHTARI)
+                html = (PAKET / "static" / "index.html").read_text("utf-8").replace("__PANEL__", PANEL_ANAHTARI)
                 return self._dosya(html.encode("utf-8"), "text/html; charset=utf-8")
             if u.path == "/api/durum":
                 return self._json(durum())
