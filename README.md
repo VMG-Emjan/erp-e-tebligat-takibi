@@ -101,39 +101,22 @@ Detailed usage: [BENIOKU.md](BENIOKU.md). All company names and tax IDs (VKN) in
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org)
-(application pending — current releases are unsigned).
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/) (application pending). Only the `eTebligatTakibi.exe` built by GitHub Actions from a tagged commit is signed. Team roles, release process and privacy: see the [code signing policy](CODE_SIGNING_POLICY.md).
 
-- Committers and reviewers: [VMG-Emjan](https://github.com/VMG-Emjan)
-- Approvers: [VMG-Emjan](https://github.com/VMG-Emjan)
-- Build: every release binary is built from this repository's source by GitHub Actions
-  ([`.github/workflows/release.yml`](.github/workflows/release.yml), PyInstaller via [`exe_derle.py`](exe_derle.py)) and each release is approved manually.
+İmzalama politikası: [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)
 
-**Download:** [github.com/VMG-Emjan/erp-e-tebligat-takibi/releases](https://github.com/VMG-Emjan/erp-e-tebligat-takibi/releases).
-This project uses SignPath Foundation for code signing once its application is accepted; until then the exe is unsigned.
+**Download:** [github.com/VMG-Emjan/erp-e-tebligat-takibi/releases](https://github.com/VMG-Emjan/erp-e-tebligat-takibi/releases). This project uses the SignPath Foundation for code signing once its application is accepted; until then the exe is unsigned.
 
 ### Privacy policy
 
-This program will not transfer any information to other networked systems unless specifically requested by the user or
-the person installing or operating it. There is no telemetry, no update check and no automatic background scan.
-For transparency, every connection it can make:
-
-| Connection | When | What is sent |
-|---|---|---|
-| Local web panel on `127.0.0.1:8765` (demo: `8766`) | while the program runs | nothing leaves the computer; the panel only listens on the loopback address |
-| `https://dijital.gib.gov.tr` (GİB Digital Tax Office) | only when the user logs in, starts a scan or downloads documents | the user's GİB user code, password and captcha answer typed by the user; then list / document requests for the user's own account and the taxpayers who authorized them (see [gib.gov.tr](https://www.gib.gov.tr) for GİB's own privacy notice) |
-| The user's own SMTP server | only if the user enables e-mail notifications | notification text: counts by default; taxpayer names and document types only if the user turns that option on |
-| `https://api.telegram.org` | only if the user enables Telegram notifications | the same notification text to the user's bot and chat ([Telegram privacy policy](https://telegram.org/privacy)) |
-
-Demo mode (`--demo`) never contacts GİB. Data stays on the local computer: SQLite database and DPAPI-encrypted
-secrets (`kasa.bin`, `bildirim.bin`) in `veri/`, downloaded documents in `indirilen-tebligatlar/`.
+The program sends nothing unless the user asks: the panel listens on `127.0.0.1` only, GİB is contacted only when the user logs in, scans or downloads, and e-mail / Telegram notifications are opt-in. Demo mode never contacts GİB. Every connection, with what is sent: [CODE_SIGNING_POLICY.md#privacy-policy](CODE_SIGNING_POLICY.md#privacy-policy).
 
 ## Documentation
 
 | Page | Contents |
 |---|---|
+| [Code signing policy / İmzalama politikası](CODE_SIGNING_POLICY.md) | What is signed, team roles, release process, privacy policy |
 | [User guide (BENIOKU.md)](BENIOKU.md) | Running, usage, notifications, screen design |
 | [Setup](docs/setup.md) | The original running notes |
 | [Design sources](tasarim/stitch-aciklama.md) | Stitch prompt and design system |
-| [Code signing policy](#code-signing-policy) | Signing, release process, privacy policy |
 | [License](LICENSE) | MIT |
