@@ -30,23 +30,6 @@ jobs:
       - name: Build single exe with PyInstaller (exe_derle.py)
         run: python exe_derle.py --version-file version_info.txt
 
-      # ------------------------------------------------------------------
-      # SignPath signing step: PLACEHOLDER, not enabled yet.
-      # Enable only after the SignPath Foundation application is accepted.
-      # The unsigned exe must first be uploaded as an artifact (step below,
-      # moved above this one), then:
-      #
-      # - uses: signpath/github-action-submit-signing-request@v1
-      #   with:
-      #     api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-      #     organization-id: <SignPath organization id>
-      #     project-slug: erp-e-tebligat-takibi
-      #     signing-policy-slug: release-signing
-      #     github-artifact-id: <id of the uploaded unsigned artifact>
-      #     wait-for-completion: true
-      #     output-artifact-directory: dist-signed
-      # ------------------------------------------------------------------
-
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:

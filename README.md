@@ -17,7 +17,7 @@ in the GİB (Turkish Revenue Administration) Digital Tax Office for the accounta
 
 <sub>**English** · [Türkçe sürüm (Releases)](https://github.com/VMG-Emjan/erp-e-tebligat-takibi/releases/tag/turkce)</sub>
 
-<a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="BENIOKU.md"><img alt="User guide" src="https://img.shields.io/badge/User%20guide-24292f?style=for-the-badge" height="40"></a> <a href="#code-signing-policy"><img alt="Code signing policy" src="https://img.shields.io/badge/Code%20signing%20%26%20privacy-24292f?style=for-the-badge" height="40"></a>
+<a href="#get-started"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="BENIOKU.md"><img alt="User guide" src="https://img.shields.io/badge/User%20guide-24292f?style=for-the-badge" height="40"></a> <a href="#privacy-policy"><img alt="Privacy policy" src="https://img.shields.io/badge/Privacy%20policy-24292f?style=for-the-badge" height="40"></a>
 
 <br />
 
@@ -53,9 +53,11 @@ python demo.py      # demo mode with fake data (does not connect to GİB)
 python app.py       # real panel
 ```
 
-Windows exe (built by GitHub Actions, see [Code signing policy](#code-signing-policy)): `eTebligatTakibi.exe` runs the real
+Windows exe (built by GitHub Actions): `eTebligatTakibi.exe` runs the real
 panel, `eTebligatTakibi.exe --demo` the demo, `eTebligatTakibi.exe --help` lists the options. Data folders are created
 next to the exe.
+
+**Download:** [github.com/VMG-Emjan/erp-e-tebligat-takibi/releases](https://github.com/VMG-Emjan/erp-e-tebligat-takibi/releases).
 
 The demo opens at `http://127.0.0.1:8766` with its own `veri-demo/` folder; `demo-baslat.bat --sifirla` regenerates it.
 If requested, login credentials are read from environment variables (`.env.example`).
@@ -99,23 +101,15 @@ Detailed usage: [BENIOKU.md](BENIOKU.md). All company names and tax IDs (VKN) in
 - The estimated deadline is guidance; legal deadlines must be checked on the official document.
 - Bulk actions skip documents whose envelope has not been opened in GİB.
 
-## Code signing policy
+## Privacy policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/) (application pending). Only the `eTebligatTakibi.exe` built by GitHub Actions from a tagged commit is signed. Team roles, release process and privacy: see the [code signing policy](CODE_SIGNING_POLICY.md).
-
-İmzalama politikası: [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)
-
-**Download:** [github.com/VMG-Emjan/erp-e-tebligat-takibi/releases](https://github.com/VMG-Emjan/erp-e-tebligat-takibi/releases). This project uses the SignPath Foundation for code signing once its application is accepted; until then the exe is unsigned.
-
-### Privacy policy
-
-The program sends nothing unless the user asks: the panel listens on `127.0.0.1` only, GİB is contacted only when the user logs in, scans or downloads, and e-mail / Telegram notifications are opt-in. Demo mode never contacts GİB. Every connection, with what is sent: [CODE_SIGNING_POLICY.md#privacy-policy](CODE_SIGNING_POLICY.md#privacy-policy).
+The program sends nothing unless the user asks: the panel listens on `127.0.0.1` only, GİB is contacted only when the user logs in, scans or downloads, and e-mail / Telegram notifications are opt-in. Demo mode never contacts GİB. Every connection, with what is sent: [PRIVACY.md](PRIVACY.md).
 
 ## Documentation
 
 | Page | Contents |
 |---|---|
-| [Code signing policy / İmzalama politikası](CODE_SIGNING_POLICY.md) | What is signed, team roles, release process, privacy policy |
+| [Privacy policy / Gizlilik politikası](PRIVACY.md) | Every connection and what is sent |
 | [User guide (BENIOKU.md)](BENIOKU.md) | Running, usage, notifications, screen design |
 | [Setup](docs/setup.md) | The original running notes |
 | [Design sources](tasarim/stitch-aciklama.md) | Stitch prompt and design system |
